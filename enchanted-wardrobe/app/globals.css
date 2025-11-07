@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fef8f5;
+  --foreground: #5a4a42;
+  --soft-pink: #ffc9d4;
+  --cream: #fff5e6;
+  --lilac: #e6d5f5;
+  --gold: #d4af37;
+  --rose: #ffb3c1;
+  --lavender: #d8bfd8;
+  --peach: #ffe5d9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-soft-pink: var(--soft-pink);
+  --color-cream: var(--cream);
+  --color-lilac: var(--lilac);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --color-lavender: var(--lavender);
+  --color-peach: var(--peach);
+  --font-serif: var(--font-playfair);
+  --font-handwritten: var(--font-dancing);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-playfair), serif;
+  overflow-x: hidden;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.3),
+    transparent
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--soft-pink);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rose);
+}
